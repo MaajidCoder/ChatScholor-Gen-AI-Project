@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Chat Interface</title>
+    <style>
+        .markdown-content p {
+            margin-bottom: 0.75rem;
+        }
+        .markdown-content p:last-child {
+            margin-bottom: 0;
+        }
+        .markdown-content strong {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .markdown-content ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .markdown-content ol {
+            list-style-type: decimal;
+            margin-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .markdown-content li {
+            margin-bottom: 0.25rem;
+        }
+        .markdown-content li::marker {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+
+<body>
+    <section>
+        <div>
+            <form action="/">
+                <button type="submit"
+                    class=" my-2 bg-gradient-to-bl from-green-300 via-blue-500 to-cyan-600 px-8 rounded-2xl py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-500/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                    Back</button>
+            </form>
+            <div class="flex flex-col justify-center items-center">
+                <h1
+                    class="text-5xl py-2 font-bold text-transparent bg-clip-text bg-gradient-to-tr from-blue-700 via-blue-800 to-gray-900   drop-shadow-2xl underline decoration-double    ">
+                    Chat Interface</h1>
+                <div class="w-screen flex flex-col justify-evenly items-center py-8 px-4">
+
+                    <div class="pb-2 w-full sm:w-[50rem] border border-blue-500 mx-5">
+                        <h1
+                            class="w-full py-2 px-3 bg-gradient-to-bl from-green-300 via-blue-500 to-purple-600 font-bold text-white">
+                            Ask a question</h1>
+                        {% if chat_history %}
+                        <div class="py-4 px-4 flex flex-col gap-4 max-h-[30rem] overflow-y-auto">
+                            {% for message in chat_history %}
+                                {% if message.type == 'human' %}
+                                <div class="flex flex-col items-end">
+                                    <div class="max-w-[85%] bg-blue-600 text-white py-2.5 px-4 rounded-2xl rounded-tr-none shadow-sm text-sm font-sans">
+                                        <p class="font-bold text-xs opacity-75 mb-1 text-right">You</p>
+                                        <p class="font-medium whitespace-pre-wrap">{{ message.content }}</p>
+                                    </div>
+                                </div>
+                                {% else %}
+                                <div class="flex flex-col items-start">
+                                    <div class="max-w-[85%] bg-gradient-to-br from-slate-50 to-slate-100 border border-slate-200 text-slate-800 py-3 px-4 rounded-2xl rounded-tl-none shadow-sm text-sm font-sans">
+                                        <p class="font-bold text-xs text-blue-600 mb-1">Chat Scholar</p>
+                                        <div class="markdown-content font-medium text-slate-700">{{ message.content }}</div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="w-full flex justify-center py-4">
+                            <p
+                                class="border border-2 border-blue-500 text-blue-800 px-3 py-2 w-1/2 flex justify-center font-mono">
+                                No chat history yet.</p>
+                        </div>
+                        {% endif %}
+                        <form action="/chat" method="post">
+                            <div class="w-full flex flex-row justify-evenly">
+                                <input
+                                    class="bg-blue-200 w-full mx-4 py-2 rounded-2xl text-white font-mono px-4 border border-2 border-black"
+                                    placeholder="" type="text" name="user_question" id="user_question" required>
+                                <button
+                                    class="px-7 mx-2 rounded-2xl bg-gradient-to-br from-green-300 via-blue-500 to-purple-600 text-white hover:bg-red-400"
+                                    type="submit">Submit</button>
+                            </div>
+                        </form>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        document.querySelectorAll('.markdown-content').forEach(el => {
+            el.innerHTML = marked.parse(el.textContent.trim());
+        });
+    </script>
+</body>
+
+</html>

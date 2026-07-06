@@ -1,0 +1,11 @@
+langchain-community
+langchain
+langchain-groq
+langchain-openai
+langchain-google-genai
+PyPDF2
+flask
+python-dotenv
+faiss-cpu
+tiktoken
+gunicorn
