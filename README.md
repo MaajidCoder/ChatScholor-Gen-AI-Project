@@ -36,7 +36,7 @@ o	The rubric tool analyses the student's essay against the selected rubric's cri
 Once the document is uploaded it initiates chat scholar which automatically convert the extract the data from the document and convert the data into small chunks size. 
 - **Step 2: Embeddings Generation**
 In this stage, textual data is converted into numerical embeddings using advanced techniques. These embeddings capture the semantic relationships within the data, enabling to retrieve and analyze information efficiently
-- **Step 3: Query Execution **
+- **Step 3: Query Execution**
 Once the processing is done, Chat Scholar uses OpenAI Large Language Model (LLM) to generate the response. Both context and query is passed to the LLM to generate the best possible response.
 
 ## Product Demo:
